@@ -6,6 +6,6 @@ var Module = fx.Module(
 	"repository",
 
 	fx.Provide(
-		NewAppointmentRepository,
+		NewUserRepository,
 	),
 )

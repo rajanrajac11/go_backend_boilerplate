@@ -1,9 +1,33 @@
 package user
 
-import "github.com/gin-gonic/gin"
+import (
+	"github.com/danielgtaylor/huma/v2"
+	"github.com/rajanrajac11/go-backend/route"
+)
 
-func RegisterRoutes(r *gin.RouterGroup, controller *Controller) {
-	users := r.Group("/users")
+type Route struct {
+	controller *Controller
+}
 
-	users.POST("/", controller.Create)
+func NewRoute(controller *Controller) *Route {
+	return &Route{
+		controller: controller,
+	}
+}
+
+func RegisterRoute(
+	router *route.Router,
+	route *Route,
+) {
+	huma.Register(
+		router.API,
+		huma.Operation{
+			OperationID: "create-user",
+			Method:      "POST",
+			Path:        "/users",
+			Summary:     "Create User",
+			Tags:        []string{"User"},
+		},
+		route.controller.HandleCreateUser,
+	)
 }

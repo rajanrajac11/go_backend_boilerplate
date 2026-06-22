@@ -1,10 +1,10 @@
 package service
 
 import (
-	"github.com/rajanrajac11/go-backend/service/appointment"
+	"github.com/rajanrajac11/go-backend/service/user"
 	"go.uber.org/fx"
 )
 
 var Module = fx.Options(
-	appointment.Module,
+	user.Module,
 )

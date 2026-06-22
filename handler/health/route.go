@@ -1,4 +1,4 @@
-package appointment
+package health
 
 import (
 	"github.com/danielgtaylor/huma/v2"
@@ -24,11 +24,12 @@ func RegisterRoute(
 	huma.Register(
 		router.API,
 		huma.Operation{
-			OperationID: "create-appointment",
-			Method:      "POST",
-			Path:        "/appointments",
-			Summary:     "Create Appointment",
+			OperationID: "health-check",
+			Method:      "GET",
+			Path:        "/health",
+			Summary:     "Health Check",
+			Tags:        []string{"Health"},
 		},
-		route.controller.HandleCreateAppointment,
+		route.controller.Health,
 	)
 }

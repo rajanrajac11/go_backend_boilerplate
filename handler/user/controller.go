@@ -1,9 +1,9 @@
 package user
 
 import (
-	"net/http"
+	"context"
 
-	"github.com/gin-gonic/gin"
+	"github.com/rajanrajac11/go-backend/common"
 	"github.com/rajanrajac11/go-backend/service/user"
 )
 
@@ -17,26 +17,19 @@ func NewController(service *user.Service) *Controller {
 	}
 }
 
-func (c *Controller) Create(ctx *gin.Context) {
-	var req CreateUserRequest
+func (c *Controller) HandleCreateUser(
+	ctx context.Context,
+	input *common.Request[CreateUserRequest],
+) (*common.Response[UserCreateResponse], error) {
 
-	if err := ctx.ShouldBindJSON(&req); err != nil {
-		ctx.JSON(http.StatusBadRequest, gin.H{
-			"message": err.Error(),
-		})
-		return
-	}
-
-	err := c.service.CreateUser(req.Name, req.Email)
-
+	err := c.service.CreateUser(input.Body.Name, input.Body.Email)
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{
-			"message": err.Error(),
-		})
-		return
+		return nil, err
 	}
 
-	ctx.JSON(http.StatusCreated, gin.H{
-		"message": "user created",
-	})
+	return &common.Response[UserCreateResponse]{
+		Body: UserCreateResponse{
+			Message: "User created successfully",
+		},
+	}, nil
 }

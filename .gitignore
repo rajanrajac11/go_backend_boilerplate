@@ -1,41 +1,21 @@
-# Binaries
 
 bin/
 dist/
-
-# Air
-
 tmp/
 
-# Environment
-
 .env
-
-# IDE
 
 .vscode/
 .idea/
 
-# OS
-
 .DS_Store
-
-# Logs
 
 *.log
 
-# Coverage
-
 coverage.out
-
-# Vendor
 
 vendor/
 
-# Atlas
-
 *.tmp
-
-# Docker
 
 postgres_data/

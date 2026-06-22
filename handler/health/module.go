@@ -1,15 +1,13 @@
-package appointment
+package health
 
 import "go.uber.org/fx"
 
 var Module = fx.Module(
-	"appointment_handler",
-
+	"health",
 	fx.Provide(
 		NewController,
 		NewRoute,
 	),
-
 	fx.Invoke(
 		RegisterRoute,
 	),
